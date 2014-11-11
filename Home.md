@@ -1,1 +1,1 @@
-Welcome to the google-analytics wiki!
+For a general overview of how you can use the `googleanalytics` command-line interface or Python package, take a look at the [README](https://github.com/debrouwere/google-analytics/blob/master/README.md). For detailed reference documentation about all functionality of the Python package, you've come to the right place.
