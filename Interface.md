@@ -10,42 +10,42 @@ to get existing credentials from the keyring, from environment
 variables, it prompts for information when required and so on.
 
 
-#### `class Credentials(client_id=None, client_secret=None, access_token=None, refresh_token=None, identity=None)`
+##### `class Credentials(client_id=None, client_secret=None, access_token=None, refresh_token=None, identity=None)`
 
 
 
 
-#### `class Flow()`
+##### `class Flow()`
 
 
 
 
-#### `function authenticate(client_id=False, client_secret=False, access_token=None, refresh_token=None, account=None, webproperty=None, profile=None, identity=None, prefix=None, suffix=None, interactive=None, save=None)`
+##### `function authenticate(client_id=False, client_secret=False, access_token=None, refresh_token=None, account=None, webproperty=None, profile=None, identity=None, prefix=None, suffix=None, interactive=None, save=None)`
 
 
 
 
-#### `function authorize(client_id=None, client_secret=None, save=None, identity=False, prefix=None, suffix=None)`
+##### `function authorize(client_id=None, client_secret=None, save=None, identity=False, prefix=None, suffix=None)`
 
 
 
 
-#### `function find(**kwargs)`
+##### `function find(**kwargs)`
 
 
 
 
-#### `function identity(name)`
+##### `function identity(name)`
 
 
 
 
-#### `function navigate(accounts, account=None, webproperty=None, profile=None)`
+##### `function navigate(accounts, account=None, webproperty=None, profile=None)`
 
 
 
 
-#### `function revoke(client_id, client_secret, access_token=None, refresh_token=None, identity=None, prefix=None, suffix=None)`
+##### `function revoke(client_id, client_secret, access_token=None, refresh_token=None, identity=None, prefix=None, suffix=None)`
 
 
 
@@ -53,7 +53,7 @@ variables, it prompts for information when required and so on.
 None
 
 
-#### `class Account()`
+##### `class Account()`
 
 An account is usually but not always associated with a single 
 website. It will often contain multiple web properties 
@@ -73,12 +73,12 @@ print report['pageviews']
 ```
 
 
-#### `class Column()`
+##### `class Column()`
 
 
 
 
-#### `class Profile()`
+##### `class Profile()`
 
 A profile is a particular analytics configuration of a web property.
 Each profile belongs to a web property and an account. As all 
@@ -90,14 +90,14 @@ profile.query('pageviews').range('2014-01-01', days=7).execute()
 ```
 
 
-##### `Profile#live(metrics=[], dimensions=[])`
+###### `Profile#live(metrics=[], dimensions=[])`
 
 Return a query for certain metrics and dimensions, using the live API.
 
 **Note:** this is a placeholder and not implemented yet.
 
 
-##### `Profile#query(metrics=[], dimensions=[])`
+###### `Profile#query(metrics=[], dimensions=[])`
 
 Return a query for certain metrics and dimensions.
 
@@ -128,19 +128,19 @@ but are not required to wrap it in a list.
 
 
 
-#### `class Segment()`
+##### `class Segment()`
 
 
 
 
-#### `class WebProperty()`
+##### `class WebProperty()`
 
 A web property is a particular website you're tracking in Google Analytics.
 It has one or more profiles, and you will need to pick one from which to 
 launch your queries.
 
 
-##### `WebProperty#query(*vargs, **kwargs)`
+###### `WebProperty#query(*vargs, **kwargs)`
 
 A shortcut to the first profile of this webproperty.
 
@@ -150,7 +150,7 @@ A shortcut to the first profile of this webproperty.
 None
 
 
-#### `class CoreQuery(profile, metrics=None, dimensions={}, meta=[], title=[])`
+##### `class CoreQuery(profile, metrics=None, dimensions={}, meta=[], title=[])`
 
 CoreQuery is the main way through which to produce reports
 from data in Google Analytics.
@@ -179,7 +179,7 @@ february = base.daily('2014-02-01', months=1).execute()
 ```
 
 
-##### `CoreQuery#daily(start, stop=None, months=1, days=0, precision=0, granularity=None)`
+###### `CoreQuery#daily(start, stop=None, months=1, days=0, precision=0, granularity=None)`
 
 Return a new query that fetches metrics within a certain date range.
 
@@ -233,7 +233,7 @@ format for your start date.
 [query]: https://developers.google.com/analytics/devguides/reporting/core/v3/reference#q_summary
 
 
-##### `CoreQuery#dimensions(*dimensions)`
+###### `CoreQuery#dimensions(*dimensions)`
 
 Return a new query with additional dimensions.
 
@@ -242,7 +242,7 @@ query.dimensions('search term', 'search depth')
 ```
 
 
-##### `CoreQuery#execute()`
+###### `CoreQuery#execute()`
 
 Run the query and return a `Report`.
 
@@ -253,13 +253,13 @@ through `CoreQuery#step`,  execute will leaf through all pages,
 concatenate the results and produce a single Report instance.
 
 
-##### `CoreQuery#filter(value)`
+###### `CoreQuery#filter(value)`
 
 Most of the actual functionality lives on the Column 
 object and the `all` and `any` functions. 
 
 
-##### `CoreQuery#hourly(start, stop=None, months=1, days=0, precision=0, granularity=None)`
+###### `CoreQuery#hourly(start, stop=None, months=1, days=0, precision=0, granularity=None)`
 
 Return a new query that fetches metrics within a certain date range.
 
@@ -313,7 +313,7 @@ format for your start date.
 [query]: https://developers.google.com/analytics/devguides/reporting/core/v3/reference#q_summary
 
 
-##### `CoreQuery#limit(*_range)`
+###### `CoreQuery#limit(*_range)`
 
 Return a new query, limited to a certain number of results.
 
@@ -328,14 +328,14 @@ Please note carefully that Google Analytics uses
 1-indexing on its rows.
 
 
-##### `CoreQuery#live()`
+###### `CoreQuery#live()`
 
 Turn a regular query into one for the live API.
 
 **Note:** a placeholder, not implemented yet.
 
 
-##### `CoreQuery#metrics(*metrics)`
+###### `CoreQuery#metrics(*metrics)`
 
 Return a new query with additional metrics.
 
@@ -344,7 +344,7 @@ query.metrics('pageviews', 'page load time')
 ```
 
 
-##### `CoreQuery#monthly(start, stop=None, months=1, days=0, precision=0, granularity=None)`
+###### `CoreQuery#monthly(start, stop=None, months=1, days=0, precision=0, granularity=None)`
 
 Return a new query that fetches metrics within a certain date range.
 
@@ -398,13 +398,13 @@ format for your start date.
 [query]: https://developers.google.com/analytics/devguides/reporting/core/v3/reference#q_summary
 
 
-##### `CoreQuery#next()`
+###### `CoreQuery#next()`
 
 Return a new query with a modified `start_index`.
 Mainly used internally to paginate through results.
 
 
-##### `CoreQuery#range(start, stop=None, months=1, days=0, precision=0, granularity=None)`
+###### `CoreQuery#range(start, stop=None, months=1, days=0, precision=0, granularity=None)`
 
 Return a new query that fetches metrics within a certain date range.
 
@@ -458,7 +458,7 @@ format for your start date.
 [query]: https://developers.google.com/analytics/devguides/reporting/core/v3/reference#q_summary
 
 
-##### `CoreQuery#segment(value, type=None)`
+###### `CoreQuery#segment(value, type=None)`
 
 Return a new query, limited to a segment of all users or sessions.
 
@@ -493,7 +493,7 @@ the [GitHub issues page][issues]
 [issues]: https://github.com/debrouwere/google-analytics/issues
 
 
-##### `CoreQuery#set(key=None, value=None, **kwargs)`
+###### `CoreQuery#set(key=None, value=None, **kwargs)`
 
 `set` is a way to add raw properties to the request, 
 for features that python-google-analytics does not 
@@ -502,7 +502,7 @@ sake, it will serialize Column objects but will
 leave any other kind of value alone.
 
 
-##### `CoreQuery#sort(*columns)`
+###### `CoreQuery#sort(*columns)`
 
 Return a new query which will produce results sorted by 
 one or more metrics or dimensions. You may use plain 
@@ -522,7 +522,7 @@ query.sort(-pageviews)
 ```
 
 
-##### `CoreQuery#step(maximum)`
+###### `CoreQuery#step(maximum)`
 
 Return a new query with a maximum amount of results to be returned 
 in any one request, without implying that we should stop 
@@ -534,7 +534,7 @@ Perhaps also useful when you  want to be able to decide whether to
 continue fetching data, based  on the data you've already received.
 
 
-##### `CoreQuery#weekly(start, stop=None, months=1, days=0, precision=0, granularity=None)`
+###### `CoreQuery#weekly(start, stop=None, months=1, days=0, precision=0, granularity=None)`
 
 Return a new query that fetches metrics within a certain date range.
 
@@ -588,7 +588,7 @@ format for your start date.
 [query]: https://developers.google.com/analytics/devguides/reporting/core/v3/reference#q_summary
 
 
-##### `CoreQuery#yearly(start, stop=None, months=1, days=0, precision=0, granularity=None)`
+###### `CoreQuery#yearly(start, stop=None, months=1, days=0, precision=0, granularity=None)`
 
 Return a new query that fetches metrics within a certain date range.
 
@@ -644,12 +644,12 @@ format for your start date.
 
 
 
-#### `class Query()`
+##### `class Query()`
 
 
 
 
-##### `Query#dimensions(*dimensions)`
+###### `Query#dimensions(*dimensions)`
 
 Return a new query with additional dimensions.
 
@@ -658,13 +658,13 @@ query.dimensions('search term', 'search depth')
 ```
 
 
-##### `Query#filter(value)`
+###### `Query#filter(value)`
 
 Most of the actual functionality lives on the Column 
 object and the `all` and `any` functions. 
 
 
-##### `Query#metrics(*metrics)`
+###### `Query#metrics(*metrics)`
 
 Return a new query with additional metrics.
 
@@ -673,7 +673,7 @@ query.metrics('pageviews', 'page load time')
 ```
 
 
-##### `Query#set(key=None, value=None, **kwargs)`
+###### `Query#set(key=None, value=None, **kwargs)`
 
 `set` is a way to add raw properties to the request, 
 for features that python-google-analytics does not 
@@ -682,7 +682,7 @@ sake, it will serialize Column objects but will
 leave any other kind of value alone.
 
 
-##### `Query#sort(*columns)`
+###### `Query#sort(*columns)`
 
 Return a new query which will produce results sorted by 
 one or more metrics or dimensions. You may use plain 
@@ -704,7 +704,7 @@ query.sort(-pageviews)
 
 
 
-#### `class RealTimeQuery()`
+##### `class RealTimeQuery()`
 
 A query against the [Google Analytics Live API][live].
 
@@ -713,7 +713,7 @@ A query against the [Google Analytics Live API][live].
 [live]: https://developers.google.com/analytics/devguides/reporting/realtime/v3/reference/data/realtime#resource
 
 
-##### `RealTimeQuery#dimensions(*dimensions)`
+###### `RealTimeQuery#dimensions(*dimensions)`
 
 Return a new query with additional dimensions.
 
@@ -722,13 +722,13 @@ query.dimensions('search term', 'search depth')
 ```
 
 
-##### `RealTimeQuery#filter(value)`
+###### `RealTimeQuery#filter(value)`
 
 Most of the actual functionality lives on the Column 
 object and the `all` and `any` functions. 
 
 
-##### `RealTimeQuery#metrics(*metrics)`
+###### `RealTimeQuery#metrics(*metrics)`
 
 Return a new query with additional metrics.
 
@@ -737,7 +737,7 @@ query.metrics('pageviews', 'page load time')
 ```
 
 
-##### `RealTimeQuery#set(key=None, value=None, **kwargs)`
+###### `RealTimeQuery#set(key=None, value=None, **kwargs)`
 
 `set` is a way to add raw properties to the request, 
 for features that python-google-analytics does not 
@@ -746,7 +746,7 @@ sake, it will serialize Column objects but will
 leave any other kind of value alone.
 
 
-##### `RealTimeQuery#sort(*columns)`
+###### `RealTimeQuery#sort(*columns)`
 
 Return a new query which will produce results sorted by 
 one or more metrics or dimensions. You may use plain 
@@ -768,34 +768,34 @@ query.sort(-pageviews)
 
 
 
-#### `class Report()`
+##### `class Report()`
 
 
 
 
-#### `function all(*values)`
+##### `function all(*values)`
 
 
 
 
-#### `function any(*values)`
+##### `function any(*values)`
 
 
 
 
-#### `function condition(value)`
+##### `function condition(value)`
 
 
 
 
-#### `function deepcopy(x, memo=[], _nil=None)`
+##### `function deepcopy(x, memo=[], _nil=None)`
 
 Deep copy operation on arbitrary Python objects.
 
 See the module's __doc__ string for more info.
 
 
-#### `function describe(profile, description)`
+##### `function describe(profile, description)`
 
 Generate a query by describing it as a series of actions 
 and parameters to those actions. These map directly 
@@ -806,23 +806,23 @@ Mostly useful if you'd like to put your queries
 in a file, rather than in Python code.
 
 
-#### `function followed_by(*values)`
+##### `function followed_by(*values)`
 
 
 
 
-#### `function immediately_followed_by(*values)`
+##### `function immediately_followed_by(*values)`
 
 
 
 
-#### `function refine(query, description)`
+##### `function refine(query, description)`
 
 Refine a query from a dictionary of parameters that describes it.
 See `describe` for more information.
 
 
-#### `function sequence(value)`
+##### `function sequence(value)`
 
 
 
