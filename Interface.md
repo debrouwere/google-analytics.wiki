@@ -15,9 +15,15 @@ variables, it prompts for information when required and so on.
 
 
 
+---
+
+
 ##### `class Flow()`
 
 
+
+
+---
 
 
 ##### `function authenticate(client_id=False, client_secret=False, access_token=None, refresh_token=None, account=None, webproperty=None, profile=None, identity=None, prefix=None, suffix=None, interactive=None, save=None)`
@@ -25,9 +31,15 @@ variables, it prompts for information when required and so on.
 
 
 
+---
+
+
 ##### `function authorize(client_id=None, client_secret=None, save=None, identity=False, prefix=None, suffix=None)`
 
 
+
+
+---
 
 
 ##### `function find(**kwargs)`
@@ -35,9 +47,15 @@ variables, it prompts for information when required and so on.
 
 
 
+---
+
+
 ##### `function identity(name)`
 
 
+
+
+---
 
 
 ##### `function navigate(accounts, account=None, webproperty=None, profile=None)`
@@ -45,7 +63,13 @@ variables, it prompts for information when required and so on.
 
 
 
+---
+
+
 ##### `function revoke(client_id, client_secret, access_token=None, refresh_token=None, identity=None, prefix=None, suffix=None)`
+
+
+
 
 
 
@@ -73,9 +97,15 @@ print report['pageviews']
 ```
 
 
+---
+
+
 ##### `class Column()`
 
 
+
+
+---
 
 
 ##### `class Profile()`
@@ -128,9 +158,15 @@ but are not required to wrap it in a list.
 
 
 
+---
+
+
 ##### `class Segment()`
 
 
+
+
+---
 
 
 ##### `class WebProperty()`
@@ -143,6 +179,9 @@ launch your queries.
 ###### `WebProperty#query(*vargs, **kwargs)`
 
 A shortcut to the first profile of this webproperty.
+
+
+
 
 
 
@@ -644,6 +683,9 @@ format for your start date.
 
 
 
+---
+
+
 ##### `class Query()`
 
 
@@ -702,6 +744,9 @@ query.sort(-pageviews)
 ```
 
 
+
+
+---
 
 
 ##### `class RealTimeQuery()`
@@ -768,9 +813,15 @@ query.sort(-pageviews)
 
 
 
+---
+
+
 ##### `class Report()`
 
 
+
+
+---
 
 
 ##### `function all(*values)`
@@ -778,9 +829,15 @@ query.sort(-pageviews)
 
 
 
+---
+
+
 ##### `function any(*values)`
 
 
+
+
+---
 
 
 ##### `function condition(value)`
@@ -788,11 +845,17 @@ query.sort(-pageviews)
 
 
 
+---
+
+
 ##### `function deepcopy(x, memo=[], _nil=None)`
 
 Deep copy operation on arbitrary Python objects.
 
 See the module's __doc__ string for more info.
+
+
+---
 
 
 ##### `function describe(profile, description)`
@@ -806,14 +869,23 @@ Mostly useful if you'd like to put your queries
 in a file, rather than in Python code.
 
 
+---
+
+
 ##### `function followed_by(*values)`
 
 
 
 
+---
+
+
 ##### `function immediately_followed_by(*values)`
 
 
+
+
+---
 
 
 ##### `function refine(query, description)`
@@ -822,7 +894,13 @@ Refine a query from a dictionary of parameters that describes it.
 See `describe` for more information.
 
 
+---
+
+
 ##### `function sequence(value)`
+
+
+
 
 
 
