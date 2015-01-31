@@ -74,7 +74,7 @@ variables, it prompts for information when required and so on.
 
 
 
-None
+
 
 
 ##### `class Account()`
@@ -92,8 +92,8 @@ You should navigate to a profile to run queries.
 import googleanalytics as ga
 accounts = ga.authenticate()
 profile = accounts['debrouwere.org'].webproperties['UA-12933299-1'].profiles['debrouwere.org']
-report = profile.query('pageviews').range('2014-10-01', '2014-10-31').execute()
-print report['pageviews']
+report = profile.core.query('pageviews').range('2014-10-01', '2014-10-31').execute()
+print(report['pageviews'])
 ```
 
 
@@ -101,6 +101,78 @@ print report['pageviews']
 
 
 ##### `class Column()`
+
+
+
+
+---
+
+
+##### `class ColumnList(columns, **options)`
+
+
+
+
+###### `ColumnList#`
+
+L.append(object) -- append object to end
+
+
+###### `ColumnList#`
+
+L.count(value) -> integer -- return number of occurrences of value
+
+
+###### `ColumnList#`
+
+L.extend(iterable) -- extend list by appending elements from the iterable
+
+
+###### `ColumnList#`
+
+L.insert(index, object) -- insert object before index
+
+
+###### `ColumnList#`
+
+L.pop([index]) -> item -- remove and return item at index (default last).
+Raises IndexError if list is empty or index is out of range.
+
+
+###### `ColumnList#`
+
+L.remove(value) -- remove first occurrence of value.
+Raises ValueError if the value is not present.
+
+
+###### `ColumnList#`
+
+L.reverse() -- reverse *IN PLACE*
+
+
+###### `ColumnList#serialize(values, *vargs, **kwargs)`
+
+Greedy serialization requires the value to either be a column 
+or convertible to a column, whereas non-greedy serialization 
+will pass through any string as-is and will only serialize 
+Column objects.
+
+Non-greedy serialization is useful when preparing queries with 
+custom filters or segments.
+
+
+###### `ColumnList#`
+
+L.sort(cmp=None, key=None, reverse=False) -- stable sort *IN PLACE*;
+cmp(x, y) -> -1, 0, 1
+
+
+
+
+---
+
+
+##### `class CoreReportingAPI(profile)`
 
 
 
@@ -120,40 +192,18 @@ profile.query('pageviews').range('2014-01-01', days=7).execute()
 ```
 
 
-###### `Profile#live(metrics=[], dimensions=[])`
-
-Return a query for certain metrics and dimensions, using the live API.
-
-**Note:** this is a placeholder and not implemented yet.
+---
 
 
-###### `Profile#query(metrics=[], dimensions=[])`
+##### `class RealTimeReportingAPI(profile)`
 
-Return a query for certain metrics and dimensions.
 
-```python
-# pageviews (metric) as a function of geographical region
-profile.query('pageviews', 'region')
-# pageviews as a function of browser
-profile.query(['pageviews'], ['browser'])
-```
 
-The returned query can then be further refined using 
-all methods available on the `CoreQuery` object, such as 
-`limit`, `sort`, `segment` and so on.
 
-Metrics and dimensions may be either strings (the column id or
-the human-readable column name) or Metric or Dimension 
-objects.
+---
 
-Metrics and dimensions specified as a string are not case-sensitive.
 
-```python
-profile.query
-```
-
-If specifying only a single metric or dimension, you can 
-but are not required to wrap it in a list.
+##### `class ReportingAPI(endpoint, profile)`
 
 
 
@@ -162,6 +212,70 @@ but are not required to wrap it in a list.
 
 
 ##### `class Segment()`
+
+
+
+
+---
+
+
+##### `class SegmentList(columns, **options)`
+
+
+
+
+###### `SegmentList#`
+
+L.append(object) -- append object to end
+
+
+###### `SegmentList#`
+
+L.count(value) -> integer -- return number of occurrences of value
+
+
+###### `SegmentList#`
+
+L.extend(iterable) -- extend list by appending elements from the iterable
+
+
+###### `SegmentList#`
+
+L.insert(index, object) -- insert object before index
+
+
+###### `SegmentList#`
+
+L.pop([index]) -> item -- remove and return item at index (default last).
+Raises IndexError if list is empty or index is out of range.
+
+
+###### `SegmentList#`
+
+L.remove(value) -- remove first occurrence of value.
+Raises ValueError if the value is not present.
+
+
+###### `SegmentList#`
+
+L.reverse() -- reverse *IN PLACE*
+
+
+###### `SegmentList#serialize(values, *vargs, **kwargs)`
+
+Greedy serialization requires the value to either be a column 
+or convertible to a column, whereas non-greedy serialization 
+will pass through any string as-is and will only serialize 
+Column objects.
+
+Non-greedy serialization is useful when preparing queries with 
+custom filters or segments.
+
+
+###### `SegmentList#`
+
+L.sort(cmp=None, key=None, reverse=False) -- stable sort *IN PLACE*;
+cmp(x, y) -> -1, 0, 1
 
 
 
@@ -186,10 +300,18 @@ A shortcut to the first profile of this webproperty.
 
 
 
-None
 
 
-##### `class CoreQuery(profile, metrics=None, dimensions={}, meta=[], title=[])`
+
+##### `class Column()`
+
+
+
+
+---
+
+
+##### `class CoreQuery(api, metrics=None, dimensions=None, meta=[], title=[])`
 
 CoreQuery is the main way through which to produce reports
 from data in Google Analytics.
@@ -213,8 +335,8 @@ so for example this works as you'd expect it to:
 
 ```python
 base = profile.query('pageviews')
-january = base.daily('2014-01-01', months=1).execute()
-february = base.daily('2014-02-01', months=1).execute()
+january = base.daily('2014-01-01', months=1).get()
+february = base.daily('2014-02-01', months=1).get()
 ```
 
 
@@ -281,24 +403,78 @@ query.dimensions('search term', 'search depth')
 ```
 
 
-###### `CoreQuery#execute()`
-
-Run the query and return a `Report`.
-
-Execute transparently handles paginated results, so even for results that 
-are larger than the maximum amount of rows the Google Analytics API will 
-return in a single request, or larger than the amount of rows as specified 
-through `CoreQuery#step`,  execute will leaf through all pages,  
-concatenate the results and produce a single Report instance.
-
-
 ###### `CoreQuery#filter(value)`
 
 Most of the actual functionality lives on the Column 
 object and the `all` and `any` functions. 
 
 
+###### `CoreQuery#get()`
+
+Run the query and return a `Report`.
+
+This method transparently handles paginated results, so even for results that 
+are larger than the maximum amount of rows the Google Analytics API will 
+return in a single request, or larger than the amount of rows as specified 
+through `CoreQuery#step`, `get` will leaf through all pages,  
+concatenate the results and produce a single Report instance.
+
+
 ###### `CoreQuery#hourly(start, stop=None, months=1, days=0, precision=0, granularity=None)`
+
+Return a new query that fetches metrics within a certain date range.
+
+```python
+query.range('2014-01-01', '2014-06-30')
+```
+
+If you don't specify a `stop` argument, the date range will end today. If instead 
+you meant to fetch just a single day's results, try: 
+
+```python
+query.range('2014-01-01', days=1)
+```
+
+More generally, you can specify that you'd like a certain number of days, 
+starting from a certain date:
+
+```python
+query.range('2014-01-01', months=3)
+query.range('2014-01-01', days=28)
+```
+
+Note that if you don't specify a granularity (either through the `granularity`
+argument or through the `hourly`, `daily`, `weekly`, `monthly` or `yearly`
+shortcut methods) you will get only a single result, encompassing the 
+entire date range, per metric.
+
+For queries that should run faster, you may specify a lower precision, 
+and for those that need to be more precise, a higher precision:
+
+```
+# faster queries
+query.range('2014-01-01', '2014-01-31', precision=0)
+query.range('2014-01-01', '2014-01-31', precision='FASTER')
+# queries with the default level of precision (usually what you want)
+query.range('2014-01-01', '2014-01-31')
+query.range('2014-01-01', '2014-01-31', precision=1)
+query.range('2014-01-01', '2014-01-31', precision='DEFAULT')
+# queries that are more precise
+query.range('2014-01-01', '2014-01-31', precision=2)
+query.range('2014-01-01', '2014-01-31', precision='HIGH_PRECISION')        
+```
+
+**Note:** it is currently not possible to easily specify that you'd like 
+to query the last last full week or weeks. This will be added sometime
+in the future.
+
+As a stopgap measure, it is possible to use the [`nDaysAgo` format][query]
+format for your start date.
+
+[query]: https://developers.google.com/analytics/devguides/reporting/core/v3/reference#q_summary
+
+
+###### `CoreQuery#lifetime(start, stop=None, months=1, days=0, precision=0, granularity=None)`
 
 Return a new query that fetches metrics within a certain date range.
 
@@ -365,13 +541,6 @@ query.limit(50, 10)
 
 Please note carefully that Google Analytics uses 
 1-indexing on its rows.
-
-
-###### `CoreQuery#live()`
-
-Turn a regular query into one for the live API.
-
-**Note:** a placeholder, not implemented yet.
 
 
 ###### `CoreQuery#metrics(*metrics)`
@@ -535,7 +704,7 @@ the [GitHub issues page][issues]
 ###### `CoreQuery#set(key=None, value=None, **kwargs)`
 
 `set` is a way to add raw properties to the request, 
-for features that python-google-analytics does not 
+for features that this module does not 
 support or supports incompletely. For convenience's 
 sake, it will serialize Column objects but will 
 leave any other kind of value alone.
@@ -688,7 +857,31 @@ format for your start date.
 
 ##### `class Query()`
 
+Return a query for certain metrics and dimensions.
 
+```python
+# pageviews (metric) as a function of geographical region
+profile.core.query('pageviews', 'region')
+# pageviews as a function of browser
+profile.core.query(['pageviews'], ['browser'])
+```
+
+The returned query can then be further refined using 
+all methods available on the `CoreQuery` object, such as 
+`limit`, `sort`, `segment` and so on.
+
+Metrics and dimensions may be either strings (the column id or
+the human-readable column name) or Metric or Dimension 
+objects.
+
+Metrics and dimensions specified as a string are not case-sensitive.
+
+```python
+profile.query('PAGEVIEWS')
+```
+
+If specifying only a single metric or dimension, you can 
+but are not required to wrap it in a list.
 
 
 ###### `Query#dimensions(*dimensions)`
@@ -718,7 +911,7 @@ query.metrics('pageviews', 'page load time')
 ###### `Query#set(key=None, value=None, **kwargs)`
 
 `set` is a way to add raw properties to the request, 
-for features that python-google-analytics does not 
+for features that this module does not 
 support or supports incompletely. For convenience's 
 sake, it will serialize Column objects but will 
 leave any other kind of value alone.
@@ -751,11 +944,11 @@ query.sort(-pageviews)
 
 ##### `class RealTimeQuery()`
 
-A query against the [Google Analytics Live API][live].
+A query against the [Google Analytics Real Time API][realtime].
 
-**Note:** a placeholder, not implemented yet.
+**Note:** brand new! Please test and submit any issues to GitHub.
 
-[live]: https://developers.google.com/analytics/devguides/reporting/realtime/v3/reference/data/realtime#resource
+[realtime]: https://developers.google.com/analytics/devguides/reporting/realtime/v3/reference/data/realtime#resource
 
 
 ###### `RealTimeQuery#dimensions(*dimensions)`
@@ -773,6 +966,19 @@ Most of the actual functionality lives on the Column
 object and the `all` and `any` functions. 
 
 
+###### `RealTimeQuery#limit(maximum)`
+
+Return a new query, limited to a certain number of results.
+
+Unlike core reporting queries, you cannot specify a starting 
+point for live queries, just the maximum results returned.
+
+```python
+# first 50
+query.limit(50)
+```
+
+
 ###### `RealTimeQuery#metrics(*metrics)`
 
 Return a new query with additional metrics.
@@ -785,7 +991,7 @@ query.metrics('pageviews', 'page load time')
 ###### `RealTimeQuery#set(key=None, value=None, **kwargs)`
 
 `set` is a way to add raw properties to the request, 
-for features that python-google-analytics does not 
+for features that this module does not 
 support or supports incompletely. For convenience's 
 sake, it will serialize Column objects but will 
 leave any other kind of value alone.
@@ -824,23 +1030,7 @@ query.sort(-pageviews)
 ---
 
 
-##### `function all(*values)`
-
-
-
-
----
-
-
-##### `function any(*values)`
-
-
-
-
----
-
-
-##### `function condition(value)`
+##### `class Segment()`
 
 
 
@@ -872,15 +1062,30 @@ in a file, rather than in Python code.
 ---
 
 
-##### `function followed_by(*values)`
+##### `class partial()`
+
+partial(func, *args, **keywords) - new function with partial application
+of the given arguments and keywords.
 
 
+###### `partial#`
+
+x.__init__(...) initializes x; see help(type(x)) for signature
 
 
----
+###### `partial#`
+
+tuple of arguments to future partial calls
 
 
-##### `function immediately_followed_by(*values)`
+###### `partial#`
+
+function object to use in future partial calls
+
+
+###### `partial#`
+
+dictionary of keyword arguments to future partial calls
 
 
 
@@ -892,14 +1097,6 @@ in a file, rather than in Python code.
 
 Refine a query from a dictionary of parameters that describes it.
 See `describe` for more information.
-
-
----
-
-
-##### `function sequence(value)`
-
-
 
 
 
