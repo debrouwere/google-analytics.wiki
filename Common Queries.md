@@ -1,5 +1,3 @@
-# Common Queries
-
 This page mirrors the "Common Queries" page from the official Google Analytics documentation, with queries translated into Python. Query descriptions are copied verbatim from there.
 
 ([Open a GitHub issue](https://github.com/debrouwere/google-analytics/issues/new) if you'd like to see the equivalent queries on the command-line.)
@@ -17,7 +15,7 @@ To learn more about authentication or how to work with reports (the output of th
 
 ## General queries
 
-### Users and Pageviews Over Time
+##### Users and Pageviews Over Time
 
 This query returns the total users and pageviews for the specified time period. Note that this query doesn't require any dimensions.
 
@@ -25,7 +23,7 @@ This query returns the total users and pageviews for the specified time period. 
 query.metrics('sessions', 'pageviews')
 ```
 
-### Mobile traffic
+##### Mobile traffic
 
 This query returns some information about sessions which occurred from mobile devices. Note that "Mobile Traffic" is defined using the default segment ID -14.
 
@@ -36,7 +34,7 @@ query \
     .segment('mobile traffic')
 ```
 
-### Revenue Generating Campaigns
+##### Revenue Generating Campaigns
 
 This query returns campaign and site usage data for campaigns that led to more than one purchase through your site.
 
@@ -51,7 +49,7 @@ query \
 
 ## Users
 
-### New vs Returning Sessions
+#### New vs Returning Sessions
 
 This query returns the number of new sessions vs returning sessions.
 
@@ -61,7 +59,7 @@ query \
     .dimensions('user type')
 ```
 
-### Sessions by Country
+#### Sessions by Country
 
 This query returns a breakdown of your sessions by country, sorted by number of sessions.
 
@@ -76,7 +74,7 @@ dimensions=ga:country
 metrics=ga:sessions
 sort=-ga:sessions
 
-### Browser and Operating System
+#### Browser and Operating System
 
 This query returns a breakdown of sessions by the Operating System, web browser, and browser version used.
 
@@ -86,7 +84,7 @@ query \
     .dimensions('operating system', 'operating system version', 'browser', 'browser version')
 ```
 
-### Time on Site
+#### Time on Site
 
 This query returns the number of sessions and total time on site, which can be used to calculate average time on site.
 
@@ -97,7 +95,7 @@ query \
 
 ## Traffic Sources
 
-### All Traffic Sources - Usage
+#### All Traffic Sources - Usage
 
 This query returns the site usage data broken down by source and medium, sorted by sessions in descending order.
 
@@ -108,7 +106,7 @@ query \
     .sort('sessions', descending=True)
 ```
 
-### All Traffic Sources - Goals
+#### All Traffic Sources - Goals
 
 This query returns data for the first and all goals defined, sorted by total goal completions in descending order.
 
@@ -121,7 +119,7 @@ query \
     .sort('goal completions')
 ```
 
-### All Traffic Sources - E-Commerce
+#### All Traffic Sources - E-Commerce
 
 This query returns information on revenue generated through the site for the given time span, sorted by sessions in descending order.
 
@@ -132,7 +130,7 @@ query \
     .sort('sessions', descending=True)
 ```
 
-### Referring Sites
+#### Referring Sites
 
 This query returns a list of domains and how many sessions each referred to your site, sorted by pageviews in descending order.
 
@@ -144,7 +142,7 @@ query \
     .sort('pageviews', descending=True)
 ```
 
-### Search Engines
+#### Search Engines
 
 This query returns site usage data for all traffic by search engine, sorted by pageviews in descending order.
 
@@ -157,7 +155,7 @@ query \
     .sort('pageviews', descending=True)
 ```
 
-### Search Engines - Organic Search
+#### Search Engines - Organic Search
 
 This query returns site usage data for organic traffic by search engine, sorted by pageviews in descending order.
 
@@ -169,7 +167,7 @@ query \
     .sort('pageviews', descending=True)
 ```
 
-### Search Engines - Paid Search
+#### Search Engines - Paid Search
 
 This query returns site usage data for paid traffic by search engine, sorted by pageviews in descending order.
 
@@ -182,7 +180,7 @@ query \
     .sort('pageviews', descending=True)
 ```
 
-### Keywords
+#### Keywords
 
 This query returns sessions broken down by search engine keywords used, sorted by sessions in descending order.
 
@@ -195,7 +193,7 @@ query \
 
 ## Content
 
-### Top Content
+#### Top Content
 
 This query returns your most popular content, sorted by most pageviews.
 
@@ -206,7 +204,7 @@ query \
     .sort('pageviews', descending=True)
 ```
 
-### Top Landing Pages
+#### Top Landing Pages
 
 This query returns your most popular landing pages, sorted by entrances in descending order.
 
@@ -217,7 +215,7 @@ query \
     .sort('entrances', descending=True)
 ```
 
-### Top Exit Pages
+#### Top Exit Pages
 
 This query returns your most common exit pages, sorted by exits in descending order.
 
@@ -228,7 +226,7 @@ query \
     .sort('exits', descending=True)
 ```
 
-### Site Search - Search Terms
+#### Site Search - Search Terms
 
 This query returns the number of sessions broken down by internal site search, sorted by number of unique searches for a keyword in descending order.
 
