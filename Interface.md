@@ -106,7 +106,7 @@ entire date range, per metric.
 For queries that should run faster, you may specify a lower precision, 
 and for those that need to be more precise, a higher precision:
 
-```
+```python
 # faster queries
 query.range('2014-01-01', '2014-01-31', precision=0)
 query.range('2014-01-01', '2014-01-31', precision='FASTER')
@@ -186,7 +186,7 @@ entire date range, per metric.
 For queries that should run faster, you may specify a lower precision, 
 and for those that need to be more precise, a higher precision:
 
-```
+```python
 # faster queries
 query.range('2014-01-01', '2014-01-31', precision=0)
 query.range('2014-01-01', '2014-01-31', precision='FASTER')
@@ -240,7 +240,7 @@ entire date range, per metric.
 For queries that should run faster, you may specify a lower precision, 
 and for those that need to be more precise, a higher precision:
 
-```
+```python
 # faster queries
 query.range('2014-01-01', '2014-01-31', precision=0)
 query.range('2014-01-01', '2014-01-31', precision='FASTER')
@@ -318,7 +318,7 @@ entire date range, per metric.
 For queries that should run faster, you may specify a lower precision, 
 and for those that need to be more precise, a higher precision:
 
-```
+```python
 # faster queries
 query.range('2014-01-01', '2014-01-31', precision=0)
 query.range('2014-01-01', '2014-01-31', precision='FASTER')
@@ -378,7 +378,7 @@ entire date range, per metric.
 For queries that should run faster, you may specify a lower precision, 
 and for those that need to be more precise, a higher precision:
 
-```
+```python
 # faster queries
 query.range('2014-01-01', '2014-01-31', precision=0)
 query.range('2014-01-01', '2014-01-31', precision='FASTER')
@@ -445,7 +445,7 @@ sake, it will serialize Column objects but will
 leave any other kind of value alone.
 
 
-###### `CoreQuery#sort(descending=False, *columns)`
+###### `CoreQuery#sort(*columns, **options)`
 
 Return a new query which will produce results sorted by 
 one or more metrics or dimensions. You may use plain 
@@ -510,7 +510,7 @@ entire date range, per metric.
 For queries that should run faster, you may specify a lower precision, 
 and for those that need to be more precise, a higher precision:
 
-```
+```python
 # faster queries
 query.range('2014-01-01', '2014-01-31', precision=0)
 query.range('2014-01-01', '2014-01-31', precision='FASTER')
@@ -564,7 +564,7 @@ entire date range, per metric.
 For queries that should run faster, you may specify a lower precision, 
 and for those that need to be more precise, a higher precision:
 
-```
+```python
 # faster queries
 query.range('2014-01-01', '2014-01-31', precision=0)
 query.range('2014-01-01', '2014-01-31', precision='FASTER')
@@ -654,7 +654,7 @@ sake, it will serialize Column objects but will
 leave any other kind of value alone.
 
 
-###### `Query#sort(descending=False, *columns)`
+###### `Query#sort(*columns, **options)`
 
 Return a new query which will produce results sorted by 
 one or more metrics or dimensions. You may use plain 
@@ -736,7 +736,7 @@ sake, it will serialize Column objects but will
 leave any other kind of value alone.
 
 
-###### `RealTimeQuery#sort(descending=False, *columns)`
+###### `RealTimeQuery#sort(*columns, **options)`
 
 Return a new query which will produce results sorted by 
 one or more metrics or dimensions. You may use plain 
