@@ -15,7 +15,7 @@ To learn more about authentication or how to work with reports (the output of th
 
 ## General queries
 
-##### Users and Pageviews Over Time
+#### Users and Pageviews Over Time
 
 This query returns the total users and pageviews for the specified time period. Note that this query doesn't require any dimensions.
 
@@ -23,7 +23,7 @@ This query returns the total users and pageviews for the specified time period. 
 query.metrics('sessions', 'pageviews')
 ```
 
-##### Mobile traffic
+#### Mobile traffic
 
 This query returns some information about sessions which occurred from mobile devices. Note that "Mobile Traffic" is defined using the default segment ID -14.
 
@@ -34,7 +34,7 @@ query \
     .segment('mobile traffic')
 ```
 
-##### Revenue Generating Campaigns
+#### Revenue Generating Campaigns
 
 This query returns campaign and site usage data for campaigns that led to more than one purchase through your site.
 
