@@ -39,12 +39,10 @@ query \
 This query returns campaign and site usage data for campaigns that led to more than one purchase through your site.
 
 ```python
-# note: the dynamic segmentation interface is pretty close to the metal, 
-# but will likely be improved in the future
 query \
     .metrics('sessions', 'pageviews', 'session duration', 'bounces') \
     .dimensions('source', 'medium') \
-    .segment('dynamic::ga:transactions>1')
+    .users(transactions__gt=1)
 ```
 
 ## Users
@@ -147,11 +145,13 @@ query \
 This query returns site usage data for all traffic by search engine, sorted by pageviews in descending order.
 
 ```python
-# note: OR filtering is not yet supported in this package, but instead we use a regex filter
+# multiple keyword arguments in a single filter are ORed together
+# multiple values for a keyword argument are ORed together
+# multiple calls to `filter` are ANDed together
 query \
     .metrics('pageviews', 'session duration', 'exits') \
     .dimensions('source') \
-    .filter(medium__re='cpa|cpc|cpm|cpp|cpv|organic|ppc') \
+    .filter(medium=['cpa', 'cpc', 'cpm', 'cpp', 'cpv', 'organic', 'ppc']) \
     .sort('pageviews', descending=True)
 ```
 
@@ -172,11 +172,10 @@ query \
 This query returns site usage data for paid traffic by search engine, sorted by pageviews in descending order.
 
 ```python
-# note: OR filtering is not yet supported in this package, but instead we use a regex filter
 query \
     .metrics('pageviews', 'session duration', 'exits') \
     .dimensions('source') \
-    .filter(medium__re='cpa|cpc|cpm|cpp|cpv|ppc') \
+    .filter(medium=['cpa', 'cpc', 'cpm', 'cpp', 'cpv', 'ppc']) \
     .sort('pageviews', descending=True)
 ```
 

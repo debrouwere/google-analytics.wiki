@@ -139,6 +139,47 @@ query \
     .segment('mobile traffic')
 ```
 
+#### Filtering operations
+
+##### Metric filters
+
+| operator    | description              | example                              
+| ----------- | -------------            | ---------                            
+| eq          | Equals                   | `query.filter(time_on_page=10)` or `query.filter(time_on_page__eq=10)`
+| neq         | Does not equal           | `query.filter(time_on_page__neq=10)` 
+| gt          | Greater than             | `query.filter(time_on_page__gt=10)`  
+| lt          | Less than                | `query.filter(time_on_page__lt=10)`
+| gte         | Greater than or equal to | `query.filter(time_on_page__gte=10)`
+| lte         | Less than or equal to    | `query.filter(time_on_page__lte=10)`
+
+##### Dimension filters
+
+| operator    | description                                 | example     
+| ----------- | -------------                               | ---------   
+| eq          | Exact match                                 |             
+| neq         | Does not match                              |             
+| contains    | Contains substring                          |             
+| ncontains   | Does not contain substring                  |             
+| re          | Contains a match for the regular expression |             
+| nre         | Does not match regular expressions          |             
+
+#### Segmentation operations
+
+| operator    | description                                       | example |
+| ----------- | ------------------------------------------------- |---------|
+| eq          | Equal to or exact match                         |  
+| neq         | Not equal to or is not an exact match           | 
+| lt          | Less than                                       | 
+| lte         | Less than or equal to                           |  
+| gt          | Greater than                                    |  
+| gte         | Greater than or equal to                        |  
+| between     | Value is between the given range                |
+| any         | Value is one of the listed values               |  
+| contains    | Contains substring                              | 
+| ncontains   | Does not contain substring                      | 
+| re          | Contains a match for regular expression         | 
+| nre         | Does not contain a match for regular expression |
+
 <!-- explain lib interface; explain difference between filters and segments; common things like regex filtering; explain the options (point to official docs for a full reference, but I want the docs of the lib to be fairly self-contained) -->
 
 ## Precision and sampled reports
