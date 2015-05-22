@@ -65,6 +65,13 @@ print(profile.core.dimensions)
 print(profile.realtime.dimensions)
 ```
 
+```shell
+googleanalytics columns
+# find metrics, dimensions and segments containing `session` or `page`
+googleanalytics columns session
+googleanalytics columns page
+```
+
 Or just take a guess:
 
 ```python
@@ -80,6 +87,10 @@ Date ranges can be specified with Python date objects or date strings.
 from datetime import date
 query.range('2015-01-01', '2015-01-31')
 query.range(date(2015, 1, 1), date(2015, 1, 31))
+```
+
+```shell
+googleanalytics query --start 2015-01-01 --stop 2015-01-31
 ```
 
 You can specify an explicit start and stop date, or just a single date together with the number of days or months to count forward or backwards from that point.
@@ -110,11 +121,18 @@ query.yearly('2010-01-01', '2015-12-31')
 query.total('2010-01-01', '2015-12-31')
 ```
 
+```shell
+googleanalytics query --interval daily
+googleanalytics query --interval monthly
+```
+
 These methods work just like a regular `Query#range` specification, but they add the appropriate time dimension so that you get back a separate result for each hour, day, week... whatever the granularity you asked for.
 
 If you'd like to make it explicit that you're asking for just a big rollup, `Query#total` is synonymous with `Query#range`.
 
 **Note:** depending on the size of your audience, Google Analytics' data can be a couple of hours behind. In addition, when comparing today's data to previous days, you won't have 24 hours of data in any case, so make sure you don't make unfair comparisons between today and previous days, and when doing programmatic roll-ups, don't schedule these for midnight – 6 AM is a better bet.
+
+**Note:** monthly intervals are generally not recommended, as not all months have an equal amount of days.
 
 ## Sorting and limits
 
@@ -133,13 +151,19 @@ Filters are applied at the event level (each individual pageview) whereas segmen
 
 ```python
 # limit pageviews count to just a part of your site
-query.filter(pagepathlevel1='/stories')
+query.filter(pagepathlevel1='/stories/')
 # don't include traffic to the about page
 query.filter(pagepath__ne='/about')
 # return only information for mobile users
 query \
     .metrics('pageviews', 'session duration') \
     .segment('mobile traffic')
+```
+
+```shell
+googleanalytics query --filter pagepathlevel1=/stories/
+googleanalytics query --filter pagepath__ne=/about
+googleanalytics query "pageviews,session duration" --segment "mobile traffic"
 ```
 
 #### Filtering operations
@@ -203,6 +227,10 @@ query.precision(2)
 query.precision('HIGHER_PRECISION')
 ```
 
+```shell
+googleanalytics query --precision 2
+```
+
 Unless you are absolutely sure you want or need this, don't bother setting a precision. The default precision is usually plenty fast, and (usually only marginally) higher precision is almost never worth the huge increase in query time.
 
 <!-- precision and other caveats (and some notes on comparability of filtered and unfiltered data as well as when to avoid sampled reports; some notes on how Google Analytics measures things like bounce rate and entry/exit) -->
@@ -259,6 +287,10 @@ profile = accounts[0].webproperties[0].profiles[0]
 profile.core.query('pageviews').daily('3daysAgo').values
 # Real Time API
 profile.realtime.query('pageviews', 'minutes ago').values
+```
+
+```shell
+googleanalytics query pageviews --realtime
 ```
 
 The only caveat is that not all of the metrics and dimensions you're used to from the Core are supported. Take a look at the [Real Time Reporting API reference documentation][realtime/reference] to find out more, or check out all available columns interactively through `Profile#realtime.metrics` and `Profile#realtime.dimensions` in Python.
