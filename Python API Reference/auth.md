@@ -23,7 +23,7 @@ using an OAuth2 token.
 ---
 
 
-##### `function revoke(client_id, client_secret, access_token=None, refresh_token=None, identity=None, prefix=None, suffix=None)`
+##### `function revoke(client_id, client_secret, client_email=None, private_key=None, access_token=None, refresh_token=None, identity=None, prefix=None, suffix=None)`
 
 Given a client id, client secret and either an access token or a refresh token,
 revoke OAuth access to the Google Analytics data and remove any stored credentials
