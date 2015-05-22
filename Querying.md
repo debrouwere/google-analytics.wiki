@@ -107,9 +107,12 @@ By default, Google will return just one big total for each metric. If you'd like
 ```python
 query.hourly('2015-01-01', '2015-01-01')
 query.yearly('2010-01-01', '2015-12-31')
+query.total('2010-01-01', '2015-12-31')
 ```
 
 These methods work just like a regular `Query#range` specification, but they add the appropriate time dimension so that you get back a separate result for each hour, day, week... whatever the granularity you asked for.
+
+If you'd like to make it explicit that you're asking for just a big rollup, `Query#total` is synonymous with `Query#range`.
 
 **Note:** depending on the size of your audience, Google Analytics' data can be a couple of hours behind. In addition, when comparing today's data to previous days, you won't have 24 hours of data in any case, so make sure you don't make unfair comparisons between today and previous days, and when doing programmatic roll-ups, don't schedule these for midnight – 6 AM is a better bet.
 
