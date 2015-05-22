@@ -7,7 +7,7 @@ Queries are executed and turned into a report lazily, whenever data is requested
 profile.core.query.metrics('pageviews').range('yesterday')
 # will return a report object
 profile.core.query.metrics('pageviews').range('yesterday').get()
-# will generate a report object and return its rows -- these 
+# will generate a report object and return its rows -- these
 # two are equivalent
 profile.core.query.metrics('pageviews').range('yesterday').rows
 profile.core.query.metrics('pageviews').range('yesterday').get().rows
@@ -38,7 +38,7 @@ query.first == query.last
 
 ## Analyzing data with Pandas
 
-[Pandas](http://pandas.pydata.org/) is a popular data analysis library for Python. Getting data from Google Analytics into a Pandas DataFrame for further analysis is easy, using the `as_dataframe` method on `Report` and `Query` objects: 
+[Pandas](http://pandas.pydata.org/) is a popular data analysis library for Python. Getting data from Google Analytics into a Pandas DataFrame for further analysis is easy, using the `as_dataframe` method on `Report` and `Query` objects:
 
 ```python
 df = profile.core.query('pageviews', 'sessions').range(months=-1).as_dataframe()

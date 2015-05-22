@@ -1,6 +1,6 @@
 `python-google-analytics` comes with a command-line interface: the `googleanalytics` command. Use `--help` to find out more about how it works.
 
-The command-line interface currently comes with four subcommands: 
+The command-line interface currently comes with four subcommands:
 
 * `authorize`: get a Google Analytics OAuth token, given a client id and secret (provided as arguments, or procured from the environment)
 * `revoke`: revoke existing authentication, useful for debugging or when your existing tokens for some reason don't work anymore
@@ -17,9 +17,9 @@ If no `client_id` and `client_secret` are specified, these will be fetched from 
 # look in environment variables, or prompt the user
 googleanalytics authorize
 
-# look in `GOOGLE_ANALYTICS_CLIENT_ID_DEBROUWERE` 
+# look in `GOOGLE_ANALYTICS_CLIENT_ID_DEBROUWERE`
 # and `GOOGLE_ANALYTICS_CLIENT_SECRET_DEBROUWERE`
-# environment variables, and save credentials 
+# environment variables, and save credentials
 # under `debrouwere` in the keychain
 googleanalytics authorize debrouwere
 

@@ -11,7 +11,7 @@ The newest Google Analytics API, v3, only supports authentication using OAuth2. 
 
 Optionally, save the project credentials we grabbed in Step 1 to environment variables. This'll ensure you don't accidentally put your secrets in your code.
 
-Put something like this in your `~/.zshrc` or `~/.bashrc`: 
+Put something like this in your `~/.zshrc` or `~/.bashrc`:
 
 ```sh
 export GOOGLE_ANALYTICS_CLIENT_ID=...
@@ -28,7 +28,7 @@ On the command-line, type:
 
 ```shell
 # pick any project identity you like -- this can but doesn't have
-# to be the same name as the one you chose for your project in 
+# to be the same name as the one you chose for your project in
 # the Google Developer Console
 googleanalytics authorize --identity myproject
 ```
@@ -63,10 +63,10 @@ import googleanalytics as ga
 # argument you can log in by specifying just your identity
 accounts = ga.authenticate(identity='myproject')
 # alternatively, specify everything by hand
-# (note: putting secrets right inside your code is not the 
+# (note: putting secrets right inside your code is not the
 # safest thing to do)
 accounts = ga.authenticate(
-    client_id='....apps.googleusercontent.com', 
+    client_id='....apps.googleusercontent.com',
     client_secret='...',
     refresh_token='...',
     )
@@ -81,8 +81,8 @@ If you already know which account, web property and profile you'd like to access
 ```python
 import googleanalytics as ga
 profile = ga.authenticate(
-    account='debrouwere.org', 
-    webproperty='http://debrouwere.org', 
+    account='debrouwere.org',
+    webproperty='http://debrouwere.org',
     profile='debrouwere.org'
     )
 report = profile.query('pageviews').range('2014-10-01', '2014-10-31').get()
@@ -95,9 +95,9 @@ print report['pageviews']
 
 Our Python module also has experimental support for [service accounts](https://developers.google.com/identity/protocols/OAuth2ServiceAccount). Support is currently limited to Python 3.
 
-Service accounts are an alternative authentication option which can be used to give a project 
-access to just one Google Analytics domain account, rather than all of the Google Analytics 
-accounts to which your personal Google account has access. (One Google account can have access 
+Service accounts are an alternative authentication option which can be used to give a project
+access to just one Google Analytics domain account, rather than all of the Google Analytics
+accounts to which your personal Google account has access. (One Google account can have access
 to many different Google Analytics accounts.) You might know this concept as "two-legged OAuth".
 
 To use service accounts, first install [PyCrypto](https://github.com/dlitz/pycrypto), e.g. using `pip3 install pycrypto`.
@@ -114,7 +114,7 @@ Using a service account is recommended when developing a server application that
 
 ## Storing credentials
 
-If you'd like to store the OAuth2 tokens so you don't have to ask for permission every time you run your code, you absolutely can. On the command-line, this is the default behavior: once authenticated, we save your credentials. In Python, pass `save=True` and `interactive=True`: 
+If you'd like to store the OAuth2 tokens so you don't have to ask for permission every time you run your code, you absolutely can. On the command-line, this is the default behavior: once authenticated, we save your credentials. In Python, pass `save=True` and `interactive=True`:
 
 ```python
 import googleanalytics as ga

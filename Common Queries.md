@@ -2,7 +2,7 @@ This page mirrors the "Common Queries" page from the official Google Analytics d
 
 ([Open a GitHub issue](https://github.com/debrouwere/google-analytics/issues/new) if you'd like to see the equivalent queries on the command-line.)
 
-All queries below build on a basic query for daily data from the last 30 days: 
+All queries below build on a basic query for daily data from the last 30 days:
 
 ```python
 import googleanalytics as ga
@@ -110,8 +110,8 @@ This query returns data for the first and all goals defined, sorted by total goa
 
 ```python
 query \
-    .metrics('sessions', 
-        'goal 1 starts', 'goal 1 completions', 'goal 1 value', 
+    .metrics('sessions',
+        'goal 1 starts', 'goal 1 completions', 'goal 1 value',
         'goal starts', 'goal completions', 'goal value') \
     .dimensions('source', 'medium') \
     .sort('goal completions')

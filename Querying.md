@@ -13,7 +13,7 @@ You can browse through your accounts, webproperties and profiles in the Google A
  ...]
 >>> account = accounts['debrouwere.org']
 >>> account.webproperties
-[<googleanalytics.account.WebProperty object: http://debrouwere.org (UA-12933299-1)>, 
+[<googleanalytics.account.WebProperty object: http://debrouwere.org (UA-12933299-1)>,
  ...]
 >>> webproperty = account.webproperties['http://debrouwere.org']
 >>> webproperty.profiles
@@ -40,7 +40,7 @@ If you don't specify a profile, the default profile will be used. (Note that the
 
 ## Exploring metrics and dimensions
 
-Metrics and dimensions can be specified using the internal ID, the slug or the (case-insensitive) human-readable name. These all work: 
+Metrics and dimensions can be specified using the internal ID, the slug or the (case-insensitive) human-readable name. These all work:
 
 | type                  | example               |
 |-----------------------|-----------------------|
@@ -102,7 +102,7 @@ query.range(days=-7)
 query.range('2015-01-01')
  ```
 
-By default, Google will return just one big total for each metric. If you'd like hourly, daily, weekly, monthly or yearly results you need to add some sort of time dimension. The easiest way to do this is through eponymous convenience methods: 
+By default, Google will return just one big total for each metric. If you'd like hourly, daily, weekly, monthly or yearly results you need to add some sort of time dimension. The easiest way to do this is through eponymous convenience methods:
 
 ```python
 query.hourly('2015-01-01', '2015-01-01')
@@ -143,61 +143,61 @@ query \
 
 ##### Metric filters
 
-| operator    | description              | example                              
-| ----------- | -------------            | ---------                            
+| operator    | description              | example                            
+| ----------- | -------------            | ---------                          
 | eq          | Equals                   | `query.filter(time_on_page=10)` or `query.filter(time_on_page__eq=10)`
-| neq         | Does not equal           | `query.filter(time_on_page__neq=10)` 
-| gt          | Greater than             | `query.filter(time_on_page__gt=10)`  
+| neq         | Does not equal           | `query.filter(time_on_page__neq=10)`
+| gt          | Greater than             | `query.filter(time_on_page__gt=10)`
 | lt          | Less than                | `query.filter(time_on_page__lt=10)`
 | gte         | Greater than or equal to | `query.filter(time_on_page__gte=10)`
 | lte         | Less than or equal to    | `query.filter(time_on_page__lte=10)`
 
 ##### Dimension filters
 
-| operator    | description                                 | example     
-| ----------- | -------------                               | ---------   
-| eq          | Exact match                                 |             
-| neq         | Does not match                              |             
-| contains    | Contains substring                          |             
-| ncontains   | Does not contain substring                  |             
-| re          | Contains a match for the regular expression |             
-| nre         | Does not match regular expressions          |             
+| operator    | description                                 | example   
+| ----------- | -------------                               | --------- 
+| eq          | Exact match                                 |           
+| neq         | Does not match                              |           
+| contains    | Contains substring                          |           
+| ncontains   | Does not contain substring                  |           
+| re          | Contains a match for the regular expression |           
+| nre         | Does not match regular expressions          |           
 
 #### Segmentation operations
 
 | operator    | description                                       | example |
 | ----------- | ------------------------------------------------- |---------|
-| eq          | Equal to or exact match                         |  
-| neq         | Not equal to or is not an exact match           | 
-| lt          | Less than                                       | 
-| lte         | Less than or equal to                           |  
-| gt          | Greater than                                    |  
-| gte         | Greater than or equal to                        |  
+| eq          | Equal to or exact match                         |
+| neq         | Not equal to or is not an exact match           |
+| lt          | Less than                                       |
+| lte         | Less than or equal to                           |
+| gt          | Greater than                                    |
+| gte         | Greater than or equal to                        |
 | between     | Value is between the given range                |
-| any         | Value is one of the listed values               |  
-| contains    | Contains substring                              | 
-| ncontains   | Does not contain substring                      | 
-| re          | Contains a match for regular expression         | 
+| any         | Value is one of the listed values               |
+| contains    | Contains substring                              |
+| ncontains   | Does not contain substring                      |
+| re          | Contains a match for regular expression         |
 | nre         | Does not contain a match for regular expression |
 
 <!-- explain lib interface; explain difference between filters and segments; common things like regex filtering; explain the options (point to official docs for a full reference, but I want the docs of the lib to be fairly self-contained) -->
 
 ## Precision and sampled reports
 
-For queries that should run faster, you may specify a lower precision, 
+For queries that should run faster, you may specify a lower precision,
 and for those that need to be more precise, a higher precision:
 
 ```python
 # faster queries
-query.range('2014-01-01', '2014-01-31', precision=0)
-query.range('2014-01-01', '2014-01-31', precision='FASTER')
+query.precision(0)
+query.precision('FASTER')
 # queries with the default level of precision (usually what you want)
-query.range('2014-01-01', '2014-01-31')
-query.range('2014-01-01', '2014-01-31', precision=1)
-query.range('2014-01-01', '2014-01-31', precision='DEFAULT')
+query
+query.precision(1)
+query.precision('DEFAULT')
 # queries that are more precise
-query.range('2014-01-01', '2014-01-31', precision=2)
-query.range('2014-01-01', '2014-01-31', precision='HIGHER_PRECISION')        
+query.precision(2)
+query.precision('HIGHER_PRECISION')
 ```
 
 Unless you are absolutely sure you want or need this, don't bother setting a precision. The default precision is usually plenty fast, and (usually only marginally) higher precision is almost never worth the huge increase in query time.
@@ -231,11 +231,11 @@ If you'd like to just use the simplified OAuth2 functionality, that's possible t
 ```python
 accounts = ga.authenticate()
 raw_query = {
-    'ids': 'ga:26206906', 
-    'metrics': ['ga:pageviews'], 
-    'dimensions': ['ga:yearMonth'], 
-    'start_date': '2014-07-01', 
-    'end_date': '2014-07-05', 
+    'ids': 'ga:26206906',
+    'metrics': ['ga:pageviews'],
+    'dimensions': ['ga:yearMonth'],
+    'start_date': '2014-07-01',
+    'end_date': '2014-07-05',
 }
 accounts[0].service.data().ga().get(raw_query).execute()
 ```
