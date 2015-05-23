@@ -28,11 +28,11 @@ report.rows[:10]['sessions']
 
 ```python
 # reports with a single value
-profile.core.query('pageviews').range('yesterday').value
+profile.core.query.metrics('pageviews').range('yesterday').value
 # reports with a single metric
-profile.core.query('pageviews').daily('yesterday', days=-10).values
+profile.core.query.metrics('pageviews').daily('yesterday', days=-10).values
 # reports with a single result
-query = profile.core.query(['pageviews', 'sessions']).range('yesterday')
+query = profile.core.query.metrics('pageviews', 'sessions').range('yesterday')
 query.first == query.last
 ```
 
@@ -41,6 +41,6 @@ query.first == query.last
 [Pandas](http://pandas.pydata.org/) is a popular data analysis library for Python. Getting data from Google Analytics into a Pandas DataFrame for further analysis is easy, using the `as_dataframe` method on `Report` and `Query` objects:
 
 ```python
-df = profile.core.query('pageviews', 'sessions').range(months=-1).as_dataframe()
+df = profile.core.query.metrics('pageviews', 'sessions').range(months=-1).as_dataframe()
 print(df[df.pageviews > 100000])
 ```

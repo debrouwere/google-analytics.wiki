@@ -85,7 +85,7 @@ profile = ga.authenticate(
     webproperty='http://debrouwere.org',
     profile='debrouwere.org'
     )
-report = profile.query('pageviews').range('2014-10-01', '2014-10-31').get()
+report = profile.query.metrics('pageviews').range('2014-10-01', '2014-10-31').get()
 print report['pageviews']
 ```
 

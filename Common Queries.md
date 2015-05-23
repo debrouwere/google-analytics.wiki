@@ -8,7 +8,7 @@ All queries below build on a basic query for daily data from the last 30 days:
 import googleanalytics as ga
 accounts = ga.authenticate()
 profile = accounts[0].webproperties[0].profile
-query = profile.core.query().daily(months=-1)
+query = profile.core.query.daily(months=-1)
 ```
 
 To learn more about authentication or how to work with reports (the output of these queries), take a look at the [README](https://github.com/debrouwere/google-analytics/blob/master/README.md) first.

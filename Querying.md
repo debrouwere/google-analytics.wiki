@@ -46,6 +46,7 @@ Metrics and dimensions can be specified using the internal ID, the slug or the (
 |-----------------------|-----------------------|
 | id                    | ga:goalCompletionsAll |
 | slug                  | goalCompletionsAll    |
+| python slug           | goal_completions_all  |
 | case-insensitive slug | goalcompletionsall    |
 | human-readable name   | Goal Completions      |
 | case-insensitive name | GOAL completions      |
@@ -78,6 +79,8 @@ Or just take a guess:
 >>> metrics['goal completion']
 KeyError: 'Cannot find goal completion among the available type. Did you mean: <googleanalytics.columns.Core object: Metric, Goal Completions (ga:goalCompletionsAll)>, <googleanalytics.columns.Core object: Metric, Goal 1 Completions (ga:goal1Completions)>, ...'
 ```
+
+**Note:** it might be a smart idea to adopt a naming convention throughout your code. `snake_case` is probably most idiomatic, e.g. prefer `event_category` over of `eventCategory` and `ga:eventcategory`. (In a REPL session, though, use whatever you like!)
 
 ## Date ranges and report granularity (hourly, daily, weekly, monthly, yearly)
 
