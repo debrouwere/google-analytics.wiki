@@ -246,7 +246,7 @@ In some cases, it can be useful to construct a query directly, without resorting
 query = profile.core.query \
     .set(metrics=['ga:pageviews']) \
     .set(dimensions=['ga:yearMonth']) \
-    .set({'start_date', '2014-07-01'}) \
+    .set({'start_date': '2014-07-01'}) \
     .set({'end_date': '2014-07-05'})
 ```
 
