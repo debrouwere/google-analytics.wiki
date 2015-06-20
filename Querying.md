@@ -243,10 +243,10 @@ Unless you are absolutely sure you want or need this, don't bother setting a pre
 In some cases, it can be useful to construct a query directly, without resorting to the convenience methods on the `Query` object. Lower-level access is provided through the `query.set` method -- you can pass set either a key and value, a dictionary with key-value pairs or you can pass keyword arguments. These will then be added to the raw query dictionary.
 
 ```python
-query = profile.core.query() \
+query = profile.core.query \
     .set(metrics=['ga:pageviews']) \
     .set(dimensions=['ga:yearMonth']) \
-    .set('start_date', '2014-07-01') \
+    .set({'start_date', '2014-07-01'}) \
     .set({'end_date': '2014-07-05'})
 ```
 
