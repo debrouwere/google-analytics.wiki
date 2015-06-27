@@ -23,6 +23,10 @@ This query returns the total users and pageviews for the specified time period. 
 query.metrics('sessions', 'pageviews')
 ```
 
+```shell
+googleanalytics query 'sessions,pageviews'
+```
+
 #### Mobile traffic
 
 This query returns some information about sessions which occurred from mobile devices. Note that "Mobile Traffic" is defined using the default segment ID -14.
@@ -32,6 +36,12 @@ query \
     .metrics('sessions', 'pageviews', 'session duration') \
     .dimensions('mobile device info', 'source') \
     .segment('mobile traffic')
+```
+
+```shell
+googleanalytics query 'sessions,pageviews,session duration' \
+    --dimensions 'mobile device info,source' \
+    --segment 'mobile traffic'
 ```
 
 #### Revenue Generating Campaigns

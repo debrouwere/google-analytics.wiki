@@ -1,9 +1,8 @@
-* [[Home]]
 * [[Authentication]]
-* [[Common Queries]]
-* [[On The Command Line]]
 * [[Querying]]
+* [[Common Queries]]
 * [[Working With Reports]]
+* [[On The Command Line]]
 * Python API documentation
   * [[auth]]
   * [[Account]]
