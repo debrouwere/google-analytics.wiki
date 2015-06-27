@@ -244,9 +244,12 @@ In some cases, it can be useful to construct a query directly, without resorting
 
 ```python
 query = profile.core.query \
+    # keyword arguments
     .set(metrics=['ga:pageviews']) \
     .set(dimensions=['ga:yearMonth']) \
-    .set({'start_date': '2014-07-01'}) \
+    # key and value
+    .set('start_date', '2014-07-01') \
+    # dictionary of keys and values
     .set({'end_date': '2014-07-05'})
 ```
 
