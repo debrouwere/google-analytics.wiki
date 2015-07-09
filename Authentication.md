@@ -128,7 +128,7 @@ import os
 import json
 import googleanalytics as ga
 if os.exists('credentials.json'):
-    credentials = json.parse(open('credentials.json'))
+    credentials = json.load(open('credentials.json'))
 else:
     # authorize your code to access the Google Analytics API
     # (this will be interactive, as you'll need to confirm
