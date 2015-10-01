@@ -127,7 +127,7 @@ If you'd prefer saving `client_id`, `client_secret` and `refresh_token` somewher
 import os
 import json
 import googleanalytics as ga
-if os.exists('credentials.json'):
+if os.path.exists('credentials.json'):
     credentials = json.load(open('credentials.json'))
 else:
     # authorize your code to access the Google Analytics API
