@@ -246,11 +246,3 @@ query \
     .sort('total unique searches', descending=True)
 ```
 
-#### Query with query.yml
-
-use `query.yml` file can get many queries in a time.
-
-```shell
-googleanalytics query metrics \
-       --blueprint ./examples/query.yaml
-```
