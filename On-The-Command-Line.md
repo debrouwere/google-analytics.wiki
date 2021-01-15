@@ -92,3 +92,10 @@ googleanalytics --identity debrouwere columns
 googleanalytics --identity debrouwere columns queried
 googleanalytics --identity debrouwere columns pageviews
 ```
+
+## blueprint
+
+```shell
+googleanalytics query metrics \
+       --blueprint ./examples/query.yaml
+```
